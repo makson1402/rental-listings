@@ -1,10 +1,11 @@
-// Registration page: creates a USER or LANDLORD account.
+// Registration page: creates a USER or LANDLORD account and logs the new user in.
 
 const registerForm = document.getElementById('register-form');
 const messageBox = document.getElementById('message');
 
 registerForm.addEventListener('submit', async event => {
     event.preventDefault();
+    clearSession(); // never send an old token with a registration request
 
     const newUser = {
         firstName: registerForm.elements.firstName.value.trim(),
@@ -16,12 +17,12 @@ registerForm.addEventListener('submit', async event => {
     };
 
     try {
-        const createdUser = await apiRequest('/users', {
+        const session = await apiRequest('/auth/register', {
             method: 'POST',
             body: JSON.stringify(newUser)
         });
-        registerForm.reset();
-        showMessage(messageBox, `Account created for ${createdUser.email} (${createdUser.role}).`, 'success');
+        saveSession(session);
+        window.location.href = 'index.html';
     } catch (error) {
         showMessage(messageBox, error.message, 'error');
     }

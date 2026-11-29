@@ -1,4 +1,4 @@
-// Listing details page: shows one listing, its photos and the landlord's contact details.
+// Listing details page: shows one listing with its photos and, if allowed, the landlord's contact details.
 
 const listingId = getQueryParam('id');
 
@@ -25,17 +25,13 @@ async function loadListing() {
 }
 
 function renderListing(listing, photos) {
-    const owner = listing.owner;
     document.title = `${listing.city}, ${listing.address} – Rental Listings`;
-
-    const gallery = photos.length > 0
-        ? photos.map(photo => `<img src="${escapeHtml(photo.url)}" alt="Apartment photo">`).join('')
-        : '<div class="no-photo">No photos yet</div>';
 
     detailsContainer.innerHTML = `
         <h1>${escapeHtml(listing.city)}, ${escapeHtml(listing.address)}</h1>
         <p class="price large">${listing.price} PLN / month</p>
-        <div class="gallery">${gallery}</div>
+        <div class="gallery">${createGallery(photos)}</div>
+        ${createHiddenPhotosNote(photos.length, listing.totalPhotos)}
 
         <div class="details-layout">
             <section class="panel">
@@ -50,14 +46,47 @@ function renderListing(listing, photos) {
 
             <aside class="panel">
                 <h2>Contact the landlord</h2>
-                <p><strong>${escapeHtml(owner.firstName)} ${escapeHtml(owner.lastName)}</strong></p>
-                <p>Phone: <a href="tel:${escapeHtml(owner.phone)}">${escapeHtml(owner.phone)}</a></p>
-                <p>Email: <a href="mailto:${escapeHtml(owner.email)}">${escapeHtml(owner.email)}</a></p>
+                ${createContactSection(listing.contact)}
             </aside>
         </div>`;
 
-    editLink.href = `listing-form.html?id=${listing.id}`;
-    actions.hidden = false;
+    // Only the owner of the listing can edit or delete it
+    const session = getSession();
+    if (session && session.userId === listing.ownerId) {
+        editLink.href = `listing-form.html?id=${listing.id}`;
+        actions.hidden = false;
+    }
+}
+
+function createGallery(photos) {
+    if (photos.length === 0) {
+        return '<div class="no-photo">No photos yet</div>';
+    }
+    return photos
+        .map(photo => `<img src="${escapeHtml(photo.url)}" alt="Apartment photo">`)
+        .join('');
+}
+
+/** Visitors see only the first photos; tell them how many more there are. */
+function createHiddenPhotosNote(visiblePhotos, totalPhotos) {
+    if (visiblePhotos >= totalPhotos) {
+        return '';
+    }
+    return `<p class="notice"><a href="login.html">Log in</a> to see all ${totalPhotos} photos.</p>`;
+}
+
+/** The server sends contact details only to users who are allowed to see them. */
+function createContactSection(contact) {
+    if (contact) {
+        return `
+            <p><strong>${escapeHtml(contact.firstName)} ${escapeHtml(contact.lastName)}</strong></p>
+            <p>Phone: <a href="tel:${escapeHtml(contact.phone)}">${escapeHtml(contact.phone)}</a></p>
+            <p>Email: <a href="mailto:${escapeHtml(contact.email)}">${escapeHtml(contact.email)}</a></p>`;
+    }
+    if (isLoggedIn()) {
+        return '<p class="notice">Contact details are visible to users looking for an apartment.</p>';
+    }
+    return '<p class="notice"><a href="login.html">Log in</a> to see the landlord\'s contact details.</p>';
 }
 
 deleteButton.addEventListener('click', async () => {
@@ -66,7 +95,7 @@ deleteButton.addEventListener('click', async () => {
     }
     try {
         await apiRequest(`/listings/${listingId}`, { method: 'DELETE' });
-        window.location.href = 'index.html';
+        window.location.href = 'index.html?mine=1';
     } catch (error) {
         showMessage(messageBox, error.message, 'error');
     }
