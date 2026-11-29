@@ -11,6 +11,9 @@ const clearFilterButton = document.getElementById('clear-filter');
 const listingsContainer = document.getElementById('listings');
 const messageBox = document.getElementById('message');
 const pageTitle = document.getElementById('page-title');
+const landlordTools = document.getElementById('landlord-tools');
+const exportButton = document.getElementById('export-button');
+const importFileInput = document.getElementById('import-file');
 
 const showOnlyMyListings = getQueryParam('mine') !== null && hasRole('LANDLORD');
 
@@ -22,6 +25,7 @@ function setUpPage() {
     }
     if (showOnlyMyListings) {
         pageTitle.textContent = 'My listings';
+        landlordTools.hidden = false;
     }
 }
 
@@ -92,6 +96,47 @@ async function createListingCard(listing) {
             </div>
         </a>`;
 }
+// ===== JSON export and import (landlords only) =====
 
+exportButton.addEventListener('click', async () => {
+    try {
+        const listingsFile = await apiRequest('/listings/export');
+        downloadJson(listingsFile, 'my-listings.json');
+    } catch (error) {
+        showMessage(messageBox, error.message, 'error');
+    }
+});
+
+importFileInput.addEventListener('change', async () => {
+    const file = importFileInput.files[0];
+    if (!file) {
+        return;
+    }
+    try {
+        const listingsFile = JSON.parse(await file.text());
+        const result = await apiRequest('/listings/import', {
+            method: 'POST',
+            body: JSON.stringify(listingsFile)
+        });
+        await loadListings();
+        showMessage(messageBox, `Imported ${result.importedCount} listing(s).`, 'success');
+    } catch (error) {
+        const errorText = error instanceof SyntaxError ? 'The selected file is not valid JSON.' : error.message;
+        showMessage(messageBox, errorText, 'error');
+    } finally {
+        importFileInput.value = ''; // allows choosing the same file again
+    }
+});
+
+/** Saves data as a .json file on the user's computer. */
+function downloadJson(data, fileName) {
+    const file = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const fileUrl = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = fileUrl;
+    link.download = fileName;
+    link.click();
+    URL.revokeObjectURL(fileUrl);
+}
 setUpPage();
 loadListings();

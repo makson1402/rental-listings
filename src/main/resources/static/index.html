@@ -16,7 +16,17 @@
 
 <main class="container">
     <h1 id="page-title">Apartments for rent</h1>
-
+    <section id="landlord-tools" class="panel tools-panel" hidden>
+        <div>
+            <h2>Import / export</h2>
+            <p class="notice">Download your listings as a JSON file, or add listings from a file in the same format.</p>
+        </div>
+        <div class="actions">
+            <button type="button" id="export-button" class="button secondary">Export to JSON</button>
+            <label for="import-file" class="button">Import from JSON</label>
+            <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+    </section>
     <form id="filter-form" class="panel filter-panel">
         <div class="filter-bar">
             <input type="text" id="city" name="city" placeholder="City, e.g. Lublin">

@@ -444,3 +444,24 @@ label {
     color: var(--color-muted);
     font-size: 0.9rem;
 }
+
+/* ===== Import / export ===== */
+.tools-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.tools-panel h2 {
+    margin-bottom: 4px;
+}
+
+.tools-panel .notice {
+    margin: 0;
+}
+
+.tools-panel label.button {
+    margin: 0;
+}
