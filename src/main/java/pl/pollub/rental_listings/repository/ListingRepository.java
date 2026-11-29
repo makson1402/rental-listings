@@ -44,4 +44,7 @@ public interface ListingRepository extends JpaRepository<Listing, Long> {
                          @Param("maxArea") Double maxArea,
                          @Param("parking") Boolean parking,
                          @Param("ownerId") Long ownerId);
+
+    /** Finds all listings of the given landlord, oldest first. */
+    List<Listing> findByOwnerIdOrderByIdAsc(Long ownerId);
 }

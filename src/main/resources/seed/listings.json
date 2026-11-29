@@ -1,0 +1,74 @@
+{
+  "exportedAt": "2026-11-29T12:00:00Z",
+  "listings": [
+    {
+      "city": "Lublin",
+      "address": "ul. Nadbystrzycka 38",
+      "rooms": 2,
+      "area": 48.5,
+      "price": 2400,
+      "parking": true,
+      "description": "Bright two-room apartment, 5 minutes from Lublin University of Technology.\nFully furnished, available from January.",
+      "photoUrls": [
+        "https://picsum.photos/id/1018/800/600",
+        "https://picsum.photos/id/1025/800/600",
+        "https://picsum.photos/id/1036/800/600",
+        "https://picsum.photos/id/1039/800/600",
+        "https://picsum.photos/id/1040/800/600"
+      ]
+    },
+    {
+      "city": "Lublin",
+      "address": "ul. Krakowskie Przedmieście 12",
+      "rooms": 3,
+      "area": 72,
+      "price": 3600,
+      "parking": false,
+      "description": "Spacious apartment in the Old Town with a balcony.",
+      "photoUrls": [
+        "https://picsum.photos/id/1043/800/600",
+        "https://picsum.photos/id/1047/800/600"
+      ]
+    },
+    {
+      "city": "Lublin",
+      "address": "ul. Zana 10",
+      "rooms": 1,
+      "area": 29,
+      "price": 1700,
+      "parking": false,
+      "description": "Studio apartment, ideal for a student.",
+      "photoUrls": [
+        "https://picsum.photos/id/1048/800/600"
+      ]
+    },
+    {
+      "city": "Warszawa",
+      "address": "ul. Marszałkowska 100",
+      "rooms": 2,
+      "area": 55,
+      "price": 4200,
+      "parking": true,
+      "description": "Modern apartment in the city centre, close to the metro.",
+      "photoUrls": [
+        "https://picsum.photos/id/1050/800/600",
+        "https://picsum.photos/id/1051/800/600",
+        "https://picsum.photos/id/1056/800/600",
+        "https://picsum.photos/id/1057/800/600"
+      ]
+    },
+    {
+      "city": "Kraków",
+      "address": "ul. Długa 5",
+      "rooms": 4,
+      "area": 95,
+      "price": 5000,
+      "parking": true,
+      "description": "Family apartment with two bathrooms and a garden view.",
+      "photoUrls": [
+        "https://picsum.photos/id/1059/800/600",
+        "https://picsum.photos/id/1060/800/600"
+      ]
+    }
+  ]
+}
