@@ -10,21 +10,58 @@
 <header class="site-header">
     <div class="container header-inner">
         <a href="index.html" class="logo">Rental Listings</a>
-        <nav>
-            <a href="index.html">Listings</a>
-            <a href="listing-form.html">Add listing</a>
-            <a href="register.html">Register</a>
-        </nav>
+        <nav id="main-nav"></nav>
     </div>
 </header>
 
 <main class="container">
-    <h1>Apartments for rent</h1>
+    <h1 id="page-title">Apartments for rent</h1>
 
-    <form id="filter-form" class="filter-bar">
-        <input type="text" id="city" placeholder="City, e.g. Lublin">
-        <button type="submit" class="button">Search</button>
-        <button type="button" id="clear-filter" class="button secondary">Clear</button>
+    <form id="filter-form" class="panel filter-panel">
+        <div class="filter-bar">
+            <input type="text" id="city" name="city" placeholder="City, e.g. Lublin">
+            <button type="submit" class="button">Search</button>
+            <button type="button" id="clear-filter" class="button secondary">Clear</button>
+        </div>
+
+        <div id="advanced-filters" class="advanced-filters" hidden>
+            <div>
+                <label for="minPrice">Min price (PLN)</label>
+                <input type="number" id="minPrice" name="minPrice" min="0">
+            </div>
+            <div>
+                <label for="maxPrice">Max price (PLN)</label>
+                <input type="number" id="maxPrice" name="maxPrice" min="0">
+            </div>
+            <div>
+                <label for="minRooms">Min rooms</label>
+                <input type="number" id="minRooms" name="minRooms" min="1">
+            </div>
+            <div>
+                <label for="maxRooms">Max rooms</label>
+                <input type="number" id="maxRooms" name="maxRooms" min="1">
+            </div>
+            <div>
+                <label for="minArea">Min area (m²)</label>
+                <input type="number" id="minArea" name="minArea" min="0" step="0.1">
+            </div>
+            <div>
+                <label for="maxArea">Max area (m²)</label>
+                <input type="number" id="maxArea" name="maxArea" min="0" step="0.1">
+            </div>
+            <div>
+                <label for="parking">Parking</label>
+                <select id="parking" name="parking">
+                    <option value="">Any</option>
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+            </div>
+        </div>
+
+        <p id="guest-filter-note" class="notice" hidden>
+            <a href="login.html">Log in</a> to filter by price, rooms, area and parking.
+        </p>
     </form>
 
     <p id="message" class="message" hidden></p>

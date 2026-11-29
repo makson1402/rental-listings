@@ -1,25 +1,59 @@
-// Listings page: shows all listings and filters them by city.
+// Listings page: shows listings and filters them.
+// Visitors can filter by city only; logged-in users get all filters.
+// Landlords can open "My listings" (index.html?mine=1).
+
+const FILTER_FIELDS = ['city', 'minPrice', 'maxPrice', 'minRooms', 'maxRooms', 'minArea', 'maxArea', 'parking'];
 
 const filterForm = document.getElementById('filter-form');
-const cityInput = document.getElementById('city');
+const advancedFilters = document.getElementById('advanced-filters');
+const guestFilterNote = document.getElementById('guest-filter-note');
 const clearFilterButton = document.getElementById('clear-filter');
 const listingsContainer = document.getElementById('listings');
 const messageBox = document.getElementById('message');
+const pageTitle = document.getElementById('page-title');
+
+const showOnlyMyListings = getQueryParam('mine') !== null && hasRole('LANDLORD');
+
+function setUpPage() {
+    if (isLoggedIn()) {
+        advancedFilters.hidden = false;
+    } else {
+        guestFilterNote.hidden = false;
+    }
+    if (showOnlyMyListings) {
+        pageTitle.textContent = 'My listings';
+    }
+}
 
 filterForm.addEventListener('submit', event => {
     event.preventDefault();
-    loadListings(cityInput.value.trim());
+    loadListings();
 });
 
 clearFilterButton.addEventListener('click', () => {
-    cityInput.value = '';
-    loadListings('');
+    filterForm.reset();
+    loadListings();
 });
 
-async function loadListings(city) {
-    const query = city ? `?city=${encodeURIComponent(city)}` : '';
+/** Builds the query string from the filled-in filters, e.g. ?city=Lublin&minPrice=1500 */
+function buildQuery() {
+    const params = new URLSearchParams();
+    for (const fieldName of FILTER_FIELDS) {
+        const value = filterForm.elements[fieldName].value.trim();
+        if (value !== '') {
+            params.append(fieldName, value);
+        }
+    }
+    if (showOnlyMyListings) {
+        params.append('ownerId', getSession().userId);
+    }
+    const query = params.toString();
+    return query ? `?${query}` : '';
+}
+
+async function loadListings() {
     try {
-        const listings = await apiRequest(`/listings${query}`);
+        const listings = await apiRequest(`/listings${buildQuery()}`);
         await renderListings(listings);
         messageBox.hidden = true;
     } catch (error) {
@@ -29,7 +63,10 @@ async function loadListings(city) {
 
 async function renderListings(listings) {
     if (listings.length === 0) {
-        listingsContainer.innerHTML = '<p class="empty">No listings found.</p>';
+        const emptyText = showOnlyMyListings
+            ? 'You have no listings yet. <a href="listing-form.html">Add your first listing</a>.'
+            : 'No listings found.';
+        listingsContainer.innerHTML = `<p class="empty">${emptyText}</p>`;
         return;
     }
     const cards = await Promise.all(listings.map(createListingCard));
@@ -56,4 +93,5 @@ async function createListingCard(listing) {
         </a>`;
 }
 
-loadListings('');
+setUpPage();
+loadListings();
