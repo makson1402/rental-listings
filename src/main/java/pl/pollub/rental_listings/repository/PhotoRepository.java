@@ -16,4 +16,7 @@ public interface PhotoRepository extends JpaRepository<Photo, Long> {
 
     /** Finds a photo only if it belongs to the given listing. */
     Optional<Photo> findByIdAndListingId(Long id, Long listingId);
+
+    /** Counts all photos of a listing. */
+    long countByListingId(Long listingId);
 }
