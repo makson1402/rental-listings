@@ -1,0 +1,28 @@
+### Guest: listing details (contact must be null, totalPhotos = 5)
+GET http://localhost:8080/api/listings/1
+
+### Guest: only 3 photos
+GET http://localhost:8080/api/listings/1/photos
+
+### Guest: price filter is ignored, all listings in Lublin are returned
+GET http://localhost:8080/api/listings?city=Lublin&minPrice=999999
+
+### USER: contact details are visible
+GET http://localhost:8080/api/listings/1
+Authorization: Bearer {{userToken}}
+
+### USER: all 5 photos
+GET http://localhost:8080/api/listings/1/photos
+Authorization: Bearer {{userToken}}
+
+### USER: full filters work (expected empty list)
+GET http://localhost:8080/api/listings?city=Lublin&minPrice=999999
+Authorization: Bearer {{userToken}}
+
+### USER: price range, rooms and parking
+GET http://localhost:8080/api/listings?minPrice=1000&maxPrice=3000&minRooms=2&parking=true
+Authorization: Bearer {{userToken}}
+
+### Owner (LANDLORD): sees contact details of own listing
+GET http://localhost:8080/api/listings/1
+Authorization: Bearer {{landlordToken}}

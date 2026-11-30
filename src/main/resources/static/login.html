@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in – Rental Listings</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="logo">Rental Listings</a>
+        <nav id="main-nav"></nav>
+    </div>
+</header>
+
+<main class="container narrow">
+    <h1>Log in</h1>
+    <p id="message" class="message" hidden></p>
+
+    <form id="login-form" class="panel">
+        <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="button">Log in</button>
+        <p class="notice">No account yet? <a href="register.html">Register</a></p>
+    </form>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
