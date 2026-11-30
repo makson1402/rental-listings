@@ -12,12 +12,6 @@ import java.util.List;
  */
 public interface ListingRepository extends JpaRepository<Listing, Long> {
 
-    /** Finds listings in the given city, ignoring letter case. */
-    List<Listing> findByCityIgnoreCase(String city);
-
-    /** Finds all listings published by the given landlord. */
-    List<Listing> findByOwnerId(Long ownerId);
-
     /**
      * Finds listings matching all given criteria. A null parameter is ignored.
      * Newest listings come first.
