@@ -10,11 +10,11 @@
       "parking": true,
       "description": "Bright two-room apartment, 5 minutes from Lublin University of Technology.\nFully furnished, available from January.",
       "photoUrls": [
-        "https://picsum.photos/id/1018/800/600",
-        "https://picsum.photos/id/1025/800/600",
-        "https://picsum.photos/id/1036/800/600",
-        "https://picsum.photos/id/1039/800/600",
-        "https://picsum.photos/id/1040/800/600"
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800&q=80",
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80",
+        "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80"
       ]
     },
     {
@@ -26,8 +26,8 @@
       "parking": false,
       "description": "Spacious apartment in the Old Town with a balcony.",
       "photoUrls": [
-        "https://picsum.photos/id/1043/800/600",
-        "https://picsum.photos/id/1047/800/600"
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80"
       ]
     },
     {
@@ -39,7 +39,7 @@
       "parking": false,
       "description": "Studio apartment, ideal for a student.",
       "photoUrls": [
-        "https://picsum.photos/id/1048/800/600"
+        "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=800&q=80"
       ]
     },
     {
@@ -51,10 +51,10 @@
       "parking": true,
       "description": "Modern apartment in the city centre, close to the metro.",
       "photoUrls": [
-        "https://picsum.photos/id/1050/800/600",
-        "https://picsum.photos/id/1051/800/600",
-        "https://picsum.photos/id/1056/800/600",
-        "https://picsum.photos/id/1057/800/600"
+        "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80",
+        "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=80",
+        "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=800&q=80",
+        "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=800&q=80"
       ]
     },
     {
@@ -66,8 +66,8 @@
       "parking": true,
       "description": "Family apartment with two bathrooms and a garden view.",
       "photoUrls": [
-        "https://picsum.photos/id/1059/800/600",
-        "https://picsum.photos/id/1060/800/600"
+        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80"
       ]
     }
   ]
